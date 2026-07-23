@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+
+    <header class="cabecalho">
+      <p class="sobrescrito">Transmissão da paróquia</p>
+      <h1 class="titulo">Título da Live</h1>
+    </header>
+
+    <div class="dias">
+      <button class="dia" id="btn-sabado" type="button" data-alvo="6">
+        <span class="dia__nome">Sábado</span>
+        <span class="dia__data" id="data-sabado">—</span>
+      </button>
+      <button class="dia" id="btn-domingo" type="button" data-alvo="0">
+        <span class="dia__nome">Domingo</span>
+        <span class="dia__data" id="data-domingo">—</span>
+      </button>
+    </div>
+
+    <div class="outra-data">
+      <label class="outra-data__rotulo" for="campo-data">Outra data</label>
+      <input class="outra-data__campo" id="campo-data" type="date">
+    </div>
+
+    <section class="painel" id="painel" aria-live="polite">
+      <p class="vazio" id="vazio">Escolha um dia para montar o título.</p>
+
+      <div class="carregando" id="carregando" hidden>
+        <span class="fita-carregando"></span>
+        <span>Consultando a liturgia…</span>
+      </div>
+
+      <div class="erro" id="erro" hidden>
+        <p class="erro__texto" id="erro-texto"></p>
+        <button class="botao-texto" id="btn-tentar" type="button">Tentar de novo</button>
+      </div>
+
+      <article class="resultado" id="resultado" hidden>
+        <div class="resultado__fita" id="fita"></div>
+        <div class="resultado__corpo">
+          <div class="resultado__texto" id="texto" contenteditable="true" spellcheck="false" role="textbox" aria-label="Título da live, editável"></div>
+          <p class="aviso" id="aviso" hidden></p>
+          <div class="resultado__rodape">
+            <a class="fonte" id="fonte" href="#" target="_blank" rel="noreferrer noopener"></a>
+            <button class="botao-copiar" id="btn-copiar" type="button">Copiar</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="aviso-copia" id="aviso-copia" role="status" hidden>Copiado</div>
+
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
